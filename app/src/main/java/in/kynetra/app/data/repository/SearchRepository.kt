@@ -11,6 +11,7 @@ import `in`.kynetra.app.domain.usecase.GetRecentSearches
 import `in`.kynetra.app.domain.usecase.SaveRecentSearch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.runBlocking
 
 class SearchRepositoryImpl(
     private val context: Context

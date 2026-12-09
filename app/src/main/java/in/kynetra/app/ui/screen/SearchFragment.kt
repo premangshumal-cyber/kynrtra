@@ -9,7 +9,11 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewLifecycleOwner
 import androidx.recyclerview.widget.LinearLayoutManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import `in`.kynetra.app.R
 import `in`.kynetra.app.databinding.FragmentSearchBinding
@@ -26,6 +30,7 @@ class SearchFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var adapter: RecentSearchAdapter
+    private var debounceJob: Job? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -42,10 +47,9 @@ class SearchFragment : Fragment() {
         adapter = RecentSearchAdapter(
             onSearchClick = { query ->
                 binding.searchInput.setText(query)
-                // Notify parent/navigate to search results
             },
             onDeleteClick = { query ->
-                // Remove from recent searches
+                // Remove from recent searches - handled by ViewModel
             }
         )
 
@@ -53,13 +57,11 @@ class SearchFragment : Fragment() {
         binding.recentSearchesList.layoutManager = LinearLayoutManager(requireContext())
 
         binding.searchInput.addTextChangedListener(object : TextWatcher {
-            private var debounceJob: kotlinx.coroutines.Job? = null
-
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 debounceJob?.cancel()
-                debounceJob = viewModelLifecycleScope.launch {
+                debounceJob = viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
                     kotlinx.coroutines.delay(300L)
                     val query = s?.toString() ?: ""
                     if (query.isNotBlank()) {
@@ -77,15 +79,13 @@ class SearchFragment : Fragment() {
             binding.searchInput.error = if (state.error != null) state.error else null
         }
 
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             viewModel.loadRecentSearches()
         }
     }
 
-    private val viewModelLifecycleScope: kotlinx.coroutines.CoroutineScope
-        get() = androidx.lifecycle.lifecycleScope
-
     override fun onDestroyView() {
+        debounceJob?.cancel()
         super.onDestroyView()
         _binding = null
     }

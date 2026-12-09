@@ -23,7 +23,8 @@ data class Notice(
     val path: String?,
     val updatedAt: Long?,
     val isUrgent: Boolean = false,
-    val daysLeft: Long? = null
+    val daysLeft: Long? = null,
+    val saved: Boolean = false
 ) {
     fun formattedDeadline(): String {
         val today = LocalDate.now(java.time.ZoneId.of("Asia/Kolkata"))

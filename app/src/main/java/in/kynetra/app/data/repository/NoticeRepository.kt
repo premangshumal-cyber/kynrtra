@@ -23,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 
 class NoticeRepositoryImpl(
@@ -42,15 +43,33 @@ class NoticeRepositoryImpl(
         page: Int,
         archive: Boolean
     ): Flow<Result<List<Notice>>> = flow {
-        emit(Result.Success(fetchNotices(kind, query, region, subject, page, archive)))
+        emit(
+            runCatching { fetchNotices(kind, query, region, subject, page, archive) }
+                .fold(
+                    onSuccess = { Result.Success(it) },
+                    onFailure = { Result.Error(it) }
+                )
+        )
     }
 
     override fun invoke(noticeId: String): Flow<Result<Notice>> = flow {
-        emit(Result.Success(fetchNoticeDetail(noticeId)))
+        emit(
+            runCatching { fetchNoticeDetail(noticeId) }
+                .fold(
+                    onSuccess = { Result.Success(it) },
+                    onFailure = { Result.Error(it) }
+                )
+        )
     }
 
     override fun invoke(query: String, page: Int): Flow<Result<List<Notice>>> = flow {
-        emit(Result.Success(searchNotices(query, page)))
+        emit(
+            runCatching { searchNotices(query, page) }
+                .fold(
+                    onSuccess = { Result.Success(it) },
+                    onFailure = { Result.Error(it) }
+                )
+        )
     }
 
     private suspend fun fetchNotices(

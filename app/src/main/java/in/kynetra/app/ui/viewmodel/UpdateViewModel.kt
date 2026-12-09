@@ -2,6 +2,7 @@ package `in`.kynetra.app.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import `in`.kynetra.app.BuildConfig
 import `in`.kynetra.app.domain.model.UpdateInfo
 import `in`.kynetra.app.domain.model.Result
 import `in`.kynetra.app.domain.usecase.CheckForUpdates
@@ -35,7 +36,7 @@ class UpdateViewModel(
             when (result) {
                 is Result.Success -> {
                     val info = result.data
-                    if (info == null || info.latestVersionCode <= android.os.Build.VERSION.SDK_INT) {
+                    if (info == null || info.latestVersionCode <= BuildConfig.VERSION_CODE) {
                         _uiState.update { it.copy(isChecking = false, isUpToDate = true, error = null) }
                     } else {
                         _uiState.update { it.copy(isChecking = false, updateInfo = info, error = null) }
