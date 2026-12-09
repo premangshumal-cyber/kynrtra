@@ -11,6 +11,7 @@
     <string name="save">Save</string>
     <string name="remove_saved">Remove saved</string>
     <string name="share">Share</string>
+    <string name="delete">Delete</string>
     <string name="home">Home</string>
     <string name="search">Search</string>
     <string name="saved">Saved</string>
@@ -26,4 +27,6 @@
     <string name="bookmark_notice">Bookmark Notice</string>
     <string name="key_facts">Key Facts</string>
     <string name="urgent_text">#FFFFFF</string>
+    <string name="recent_searches">Recent Searches</string>
+    <string name="no_recent_searches">No recent searches</string>
 </resources>

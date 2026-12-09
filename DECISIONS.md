@@ -9,7 +9,6 @@
 - Compose has slower cold startup on low-end devices
 - RecyclerView with ListAdapter + DiffUtil provides efficient view recycling
 - Target devices include phones with 2-4 GB RAM
-- Compose is not necessary for this use case
 
 **Consequences:**
 - More boilerplate code for UI
@@ -37,13 +36,12 @@
 **Rationale:**
 - Connection pooling and keep-alive
 - Transparent Gzip compression
-- Response caching
+- Response caching (50MB disk cache)
 - Interceptors for logging and auth
 - Request deduplication
 
 **Consequences:**
 - Additional dependency (~300 KB)
-- Learning curve for team
 
 ## ADR-004: Use Hilt for dependency injection
 
@@ -58,7 +56,19 @@
 - Additional dependency
 - Annotation processing overhead
 
-## ADR-005: No paid services
+## ADR-005: Certificate pinning for kynetra.in
+
+**Decision:** Implement OkHttp certificate pinning for the API domain.
+
+**Rationale:**
+- Prevents man-in-the-middle attacks on API communication
+- Ensures app only communicates with legitimate kynetra.in server
+
+**Consequences:**
+- Must update pins when SSL certificate is renewed
+- Build will fail if pin is incorrect
+
+## ADR-006: No paid services
 
 **Decision:** Use only free, open-source services and libraries.
 

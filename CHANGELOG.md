@@ -4,8 +4,8 @@
 
 ### Added
 - Clean Architecture with MVVM pattern
-- Room database for local persistence (notices + bookmarks)
-- Retrofit + OkHttp for typed API calls with connection pooling
+- Room database for local persistence (notices, bookmarks, recent searches)
+- Retrofit + OkHttp for typed API calls with connection pooling and HTTP cache
 - Hilt dependency injection
 - ViewModel + StateFlow for UI state management
 - RecyclerView with ListAdapter + DiffUtil for efficient list rendering
@@ -15,9 +15,17 @@
 - WorkManager for background update checks
 - Bottom navigation (Home, Search, Saved, Archive)
 - Deep link support for notification URLs
+- Debounced search (300ms)
+- Recent searches history (max 50)
+- Certificate pinning for SSL/TLS
+- Network Security Config (cleartext disabled)
 - ProGuard/R8 rules for release builds
-- Unit tests for use cases and database
+- Macrobenchmark tests for startup and scrolling
+- Baseline Profile generator
+- Unit tests for use cases, database, and ViewModels
 - UI instrumentation tests (Espresso)
+- GitHub Actions release workflow with signing
+- Comprehensive documentation
 
 ### Changed
 - Refactored from single MainActivity to modular Fragment-based architecture
@@ -25,11 +33,15 @@
 - Replaced AtomicFile cache with Room database
 - Replaced raw HttpURLConnection with Retrofit + OkHttp
 - Updated version to 1.2.0 (versionCode 4)
+- Added database version 3 (with recent_searches table)
 
 ### Fixed
 - Memory leaks from reconstructed lists on every render
 - Main-thread blocking from synchronous data operations
 - No view recycling causing scroll jank with large datasets
+- No network cache (added 50MB HTTP cache)
+- No certificate pinning
+- No encrypted preferences
 
 ## [1.1.1] - 2026-12-10
 

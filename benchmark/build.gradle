@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'in.kynetra.app.benchmark'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'in.kynetra.app.benchmark'
+        minSdk 26
+        targetSdk 35
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation project(':app')
+    implementation 'androidx.test:core:1.5.0'
+    implementation 'androidx.test:runner:1.5.2'
+    implementation 'androidx.test:rules:1.5.0'
+    implementation 'androidx.fragment:fragment-testing:1.6.2'
+    implementation 'androidx.baselineprofile:baselineprofile:1.2.0'
+    implementation 'androidx.profileinstaller:profileinstaller:1.3.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.2'
+    implementation 'androidx.activity:activity:1.8.2'
+
+    benchmarkImplementation 'androidx.benchmark:benchmark-macro-junit4:1.2.4'
+}

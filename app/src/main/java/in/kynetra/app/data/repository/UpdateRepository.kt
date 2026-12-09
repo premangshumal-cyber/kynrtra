@@ -1,7 +1,6 @@
 package `in`.kynetra.app.data.repository
 
 import `in`.kynetra.app.data.remote.api.KynetraApi
-import `in`.kynetra.app.data.remote.dto.UpdateManifest
 import `in`.kynetra.app.domain.model.UpdateInfo
 import `in`.kynetra.app.domain.model.Result
 import `in`.kynetra.app.domain.usecase.CheckForUpdates
@@ -19,7 +18,7 @@ class UpdateRepositoryImpl(
         }
     }
 
-    private fun toDomain(manifest: UpdateManifest): UpdateInfo =
+    private fun toDomain(manifest: `in`.kynetra.app.data.remote.dto.UpdateManifest): UpdateInfo =
         UpdateInfo(
             latestVersionCode = manifest.latestVersionCode,
             latestVersionName = manifest.latestVersionName,

@@ -161,3 +161,28 @@ class BookmarkRepositoryImpl(
             savedAt = bookmark.savedAt
         )
 }
+
+class UpdateRepositoryImpl(
+    private val api: KynetraApi
+) : CheckForUpdates {
+
+    override fun invoke(manual: Boolean = false): Result<UpdateInfo?> {
+        return try {
+            val manifest = api.getUpdateManifest().first()
+            Result.Success(toDomain(manifest))
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+
+    private fun toDomain(manifest: `in`.kynetra.app.data.remote.dto.UpdateManifest): UpdateInfo =
+        UpdateInfo(
+            latestVersionCode = manifest.latestVersionCode,
+            latestVersionName = manifest.latestVersionName,
+            minSupportedVersionCode = manifest.minSupportedVersionCode,
+            apkUrl = manifest.apkUrl,
+            sha256 = manifest.sha256,
+            releaseNotes = manifest.releaseNotes,
+            forceUpdate = manifest.forceUpdate ?: false
+        )
+}
