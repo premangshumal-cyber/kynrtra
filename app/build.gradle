@@ -1,34 +1,131 @@
 plugins {
- id 'com.android.application'
- id 'org.jetbrains.kotlin.android'
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.dagger.hilt.android'
 }
+
 android {
- namespace 'in.kynetra.app'
- compileSdk 35
- defaultConfig {
-   applicationId 'in.kynetra.app'
-   minSdk 26
-   targetSdk 35
-   versionCode 3
-   versionName '1.1.1'
-   def baseUrl = providers.environmentVariable('KYNETRA_BASE_URL').orElse('https://kynetra.in').get()
-   if (!(baseUrl ==~ /https:\/\/[a-zA-Z0-9.-]+(:[0-9]+)?/)) throw new GradleException('KYNETRA_BASE_URL must be an HTTPS origin')
-   buildConfigField 'String', 'BASE_URL', '"' + baseUrl + '"'
- }
- buildFeatures { buildConfig true }
- compileOptions {
-   sourceCompatibility JavaVersion.VERSION_17
-   targetCompatibility JavaVersion.VERSION_17
- }
- kotlinOptions { jvmTarget = '17' }
+    namespace 'in.kynetra.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'in.kynetra.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '1.2.0-ultra'
+        vectorDrawables.useSupportLibrary = true
+        def baseUrl = providers.environmentVariable('KYNETRA_BASE_URL').orElse('https://kynetra.in').get()
+        if (!(baseUrl ==~ /https:\/\/[a-zA-Z0-9.-]+(:[0-9]+)?/)) throw new GradleException('KYNETRA_BASE_URL must be an HTTPS origin')
+        buildConfigField 'String', 'BASE_URL', '"' + baseUrl + '"'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        compose true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.6.10'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
 }
+
 dependencies {
- implementation 'androidx.appcompat:appcompat:1.7.0'
- implementation 'androidx.core:core-ktx:1.13.1'
- implementation 'androidx.core:core-splashscreen:1.0.1'
- implementation 'androidx.browser:browser:1.8.0'
- implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
- implementation 'com.google.android.material:material:1.12.0'
- implementation 'androidx.work:work-runtime:2.9.1'
- testImplementation 'junit:junit:4.13.2'
+    // BOM
+    implementation platform('androidx.compose:compose-bom:2024.09.00')
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:2.0.21')
+
+    // Hilt DI
+    implementation 'com.google.dagger:hilt-android:2.51.1'
+    kapt 'com.google.dagger:hilt-android-compiler:2.51.1'
+
+    // Compose UI
+    implementation 'androidx.activity:activity-compose:1.9.0'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.hilt:hilt-navigation-compose:1.2.0'
+    implementation 'androidx.navigation:navigation-compose:2.8.0'
+
+    // Coroutines & Flow
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1'
+
+    // Room Database
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.room:room-ktx:2.6.1'
+    kapt 'androidx.room:room-compiler:2.6.1'
+
+    // Paging 3
+    implementation 'androidx.paging:paging-runtime:3.3.0'
+    implementation 'androidx.paging:paging-compose:3.3.0'
+
+    // Retrofit + OkHttp
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-kotlin-serialization:2.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // WorkManager
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+
+    // Security / Encrypted preferences
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // Firebase Messaging
+    implementation platform('com.google.firebase:firebase-bom:33.3.0')
+    implementation 'com.google.firebase:firebase-messaging-ktx'
+
+    // Coil image loading
+    implementation 'io.coil-kt.coil:coil-compose:2.8.0'
+
+    // AndroidX core
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // Test
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito.kotlin:mockito-kotlin:5.1.0'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1'
+    androidTestImplementation platform('androidx.compose:compose-bom:2024.09.00')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+    androidTestImplementation 'androidx.navigation:navigation-testing:2.8.0'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+}
+
+kapt {
+    correctErrorTypes true
 }

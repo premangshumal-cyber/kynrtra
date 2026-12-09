@@ -1,4 +1,10 @@
 <resources>
- <string name="app_name">Kynetra</string>
- <string name="dark_mode">Dark mode</string>
+    <string name="app_name">Kynetra</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="refresh">Refresh</string>
+    <string name="search_notices">Search notices</string>
+    <string name="check_updates">Check for Updates</string>
+    <string name="try_again">Try Again</string>
+    <string name="no_bookmarks">No saved notices yet.</string>
+    <string name="saved_subtitle">Save notices to read them later.</string>
 </resources>
