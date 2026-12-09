@@ -1,11 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Kynetra" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">#A8C1FF</item>
+        <item name="colorPrimaryVariant">#A8C1FF</item>
         <item name="colorOnPrimary">#09234F</item>
+        <item name="colorSecondary">#A8C1FF</item>
+        <item name="colorOnSecondary">#09234F</item>
         <item name="android:windowBackground">#141B27</item>
+        <item name="android:colorBackground">#141B27</item>
+        <item name="colorSurface">#202A3B</item>
+        <item name="colorOnSurface">#EDF2FB</item>
+        <item name="colorOnSurfaceVariant">#B2C0D4</item>
+        <item name="colorDivider">#41516B</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="statusBarColor">@android:color/transparent</item>
         <item name="navigationBarColor">@android:color/transparent</item>
     </style>
+
+    <style name="Theme.Kynetra.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+    <style name="Theme.Kynetra.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
 </resources>

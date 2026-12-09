@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="notice"
+            type="in.kynetra.app.domain.model.Notice" />
+        <variable
+            name="onNoticeClick"
+            type="android.view.View.OnClickListener" />
+        <variable
+            name="onBookmarkClick"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="4dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        app:cardUseCompatPadding="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/notice_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@{notice.title}"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:onClick="@{onNoticeClick}" />
+
+                <TextView
+                    android:id="@+id/notice_urgent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/urgent_chip"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="2dp"
+                    android:text="URGENT"
+                    android:textColor="@color/urgent_text"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="@{notice.isUrgent ? android.view.View.VISIBLE : android.view.View.GONE}" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/notice_institution"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.institution}"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp"
+                android:visibility="@{notice.institution != null ? android.view.View.VISIBLE : android.view.View.GONE}" />
+
+            <TextView
+                android:id="@+id/notice_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text='@{notice.region + (notice.subject != null ? " \u00b7 " + notice.subject : "")}'
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/notice_deadline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.formattedDeadline()}"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_bookmark"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@{notice.saved ? string.remove_saved : string.save}"
+                    android:onClick="@{onBookmarkClick}"
+                    style="@style/Widget.MaterialComponents.Button.TextButton" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_share"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="@string/share"
+                    android:onClick="@{onNoticeClick}"
+                    style="@style/Widget.MaterialComponents.Button.TextButton" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

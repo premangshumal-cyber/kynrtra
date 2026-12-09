@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dark_mode"
+            android:title="@string/dark_mode" />
+    </group>
+
+    <item
+        android:id="@+id/nav_refresh"
+        android:icon="@drawable/ic_refresh"
+        android:title="@string/refresh" />
+
+    <item
+        android:id="@+id/nav_check_updates"
+        android:icon="@drawable/ic_refresh"
+        android:title="@string/check_updates" />
+
+    <item
+        android:id="@+id/nav_website"
+        android:icon="@drawable/ic_web"
+        android:title="@string/visit_website" />
+
+    <item
+        android:id="@+id/nav_contact"
+        android:icon="@drawable/ic_info"
+        android:title="@string/contact" />
+
+    <item
+        android:id="@+id/nav_privacy"
+        android:icon="@drawable/ic_info"
+        android:title="@string/privacy_policy" />
+
+    <item
+        android:id="@+id/nav_terms"
+        android:icon="@drawable/ic_info"
+        android:title="@string/terms" />
+
+    <item
+        android:id="@+id/nav_about"
+        android:icon="@drawable/ic_info"
+        android:title="@string/about" />
+
+</menu>

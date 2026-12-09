@@ -3,16 +3,10 @@ package `in`.kynetra.app.data.local.prefs
 import android.content.Context
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKeys
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
 
-/**
- * Encrypted SharedPreferences wrapper using Android Security/Crypto.
- */
 class SecurePrefs(private val context: Context) {
     private val prefs: android.content.SharedPreferences by lazy {
-        val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
+        val masterKeyAlias = MasterKeys.getOrCreate(androidx.security.crypto.MasterKeys.AES256_GCM_SPEC)
         EncryptedSharedPreferences.create(
             "kynetra_secure_prefs",
             masterKeyAlias,
@@ -50,13 +44,6 @@ class SecurePrefs(private val context: Context) {
     fun clear() {
         prefs.edit().clear().apply()
     }
-
-    /**
-     * Observe a string preference as a Flow.
-     */
-    fun observeString(key: String, defaultValue: String = ""): Flow<String> = flow {
-        emit(prefs.getString(key, defaultValue))
-    }.distinctUntilChanged()
 
     fun contains(key: String): Boolean = prefs.contains(key)
 }

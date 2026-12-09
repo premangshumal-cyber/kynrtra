@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="bookmark"
+            type="in.kynetra.app.domain.model.Bookmark" />
+        <variable
+            name="onBookmarkClick"
+            type="android.view.View.OnClickListener" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="4dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        app:cardUseCompatPadding="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/bookmark_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{bookmark.title}"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:onClick="@{onBookmarkClick}" />
+
+            <TextView
+                android:id="@+id/bookmark_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text='@{bookmark.region + (bookmark.terms != null ? " \u00b7 " + bookmark.terms : "")}'
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/bookmark_deadline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{bookmark.formattedDeadline()}"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

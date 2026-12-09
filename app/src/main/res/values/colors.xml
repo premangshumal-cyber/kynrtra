@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kynetra_blue">#24449A</color>
+    <color name="kynetra_light_bg">#F0F2F5</color>
+    <color name="kynetra_dark_bg">#141B27</color>
+    <color name="kynetra_dark_surface">#202A3B</color>
+    <color name="kynetra_ink_light">#192332</color>
+    <color name="kynetra_ink_dark">#EDF2FB</color>
+    <color name="kynetra_muted_light">#53647C</color>
+    <color name="kynetra_muted_dark">#B2C0D4</color>
+    <color name="kynetra_line_light">#D6DDE7</color>
+    <color name="kynetra_line_dark">#41516B</color>
+    <color name="urgent_bg">#854600</color>
+    <color name="urgent_text_dark">#FFFFFF</color>
+</resources>

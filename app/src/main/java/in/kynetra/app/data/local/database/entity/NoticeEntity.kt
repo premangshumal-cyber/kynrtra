@@ -2,11 +2,7 @@ package `in`.kynetra.app.data.local.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room.TypeConverters
 
-/**
- * Room entity for a cached notice.
- */
 @Entity(tableName = "notices")
 data class NoticeEntity(
     @PrimaryKey val id: String,
@@ -28,14 +24,11 @@ data class NoticeEntity(
     val amendmentUrl: String?,
     val path: String?,
     val updatedAt: Long?,
-    val isUrgent: Boolean,
-    val daysLeft: Long?,
+    val isUrgent: Boolean = false,
+    val daysLeft: Long? = null,
     val cachedAt: Long = System.currentTimeMillis()
 )
 
-/**
- * Room entity for a saved bookmark.
- */
 @Entity(tableName = "bookmarks")
 data class BookmarkEntity(
     @PrimaryKey val id: String,

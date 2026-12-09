@@ -12,6 +12,7 @@ data class NoticeResponse(
     @SerialName("terms") val terms: List<Term>?,
     @SerialName("regions") val regions: List<String>?
 ) {
+    @Serializable
     data class NoticeItem(
         @SerialName("id") val id: String,
         @SerialName("title") val title: String,

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="notice"
+            type="in.kynetra.app.domain.model.Notice" />
+    </data>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:title="@{notice.title}"
+                app:navigationIcon="?attr/homeAsUpIndicator" />
+
+            <TextView
+                android:id="@+id/notice_kind"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.kind}"
+                android:textColor="?attr/colorPrimaryVariant"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/notice_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.status}"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/notice_title_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.title}"
+                android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/notice_institution_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.institution}"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:layout_marginTop="8dp"
+                android:visibility="@{notice.institution != null ? android.view.View.VISIBLE : android.view.View.GONE}" />
+
+            <TextView
+                android:id="@+id/notice_deadline_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.formattedDeadline()}"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/notice_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{notice.description}"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:isTextSelectable="true"
+                android:layout_marginTop="16dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="?attr/colorDivider" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/key_facts"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp">
+
+                <include layout="@layout/fact_row" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_open_website"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/open_official_website"
+                    android:visibility="@{notice.officialUrl != null ? android.view.View.VISIBLE : android.view.View.GONE}" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_read_pdf"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/read_pdf"
+                    android:visibility="@{notice.pdfUrl != null ? android.view.View.VISIBLE : android.view.View.GONE}" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_bookmark_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/bookmark_notice"
+                android:layout_marginBottom="16dp" />
+
+        </LinearLayout>
+    </ScrollView>
+</layout>

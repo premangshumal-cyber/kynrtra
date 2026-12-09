@@ -2,7 +2,9 @@ package `in`.kynetra.app.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import `in`.kynetra.app.domain.model.Bookmark
 import `in`.kynetra.app.domain.model.Notice
+import `in`.kynetra.app.domain.model.Result
 import `in`.kynetra.app.domain.usecase.*
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -16,7 +18,6 @@ class NoticeViewModel(
     private val toggleBookmark: ToggleBookmark
 ) : ViewModel() {
 
-    // UI State
     data class UiState(
         val notices: List<Notice> = emptyList(),
         val isLoading: Boolean = false,
@@ -29,7 +30,8 @@ class NoticeViewModel(
         val region: String = "",
         val subject: String = "",
         val archive: Boolean = false,
-        val isSaved: Boolean = false
+        val isSaved: Boolean = false,
+        val selectedNotice: Notice? = null
     )
 
     private var _uiState = androidx.lifecycle.MutableStateFlow(UiState())
@@ -101,7 +103,7 @@ class NoticeViewModel(
                 is Result.Success -> {
                     _uiState.update {
                         it.copy(
-                            notices = listOf(result.data),
+                            selectedNotice = result.data,
                             isLoading = false,
                             error = null
                         )
@@ -136,25 +138,13 @@ class NoticeViewModel(
         }
     }
 
-    fun previousPage() {
-        if (currentPage > 1 && !_uiState.value.isLoading) {
-            currentPage--
-            loadNotices(refresh = false)
-        }
-    }
-
     fun toggleBookmark(notice: Notice) {
         viewModelScope.launch {
             val result = toggleBookmark(notice)
             when (result) {
-                is Result.Success -> {
-                    // Bookmark added
-                }
-                is Result.Error -> {
-                    // Bookmark removed
-                }
+                is Result.Success -> { /* bookmark added */ }
+                is Result.Error -> { /* bookmark removed */ }
             }
-            // Refresh to reflect bookmark state
             loadNotices(refresh = false)
         }
     }
@@ -165,5 +155,50 @@ class NoticeViewModel(
 
     fun setSavedMode(saved: Boolean) {
         _uiState.update { it.copy(isSaved = saved) }
+    }
+
+    fun selectNotice(notice: Notice) {
+        _uiState.update { it.copy(selectedNotice = notice) }
+    }
+}
+
+class BookmarkViewModel(
+    private val getBookmarks: GetBookmarks
+) : ViewModel() {
+
+    data class UiState(
+        val bookmarks: List<Bookmark> = emptyList(),
+        val isLoading: Boolean = false,
+        val error: String? = null
+    )
+
+    private var _uiState = androidx.lifecycle.MutableStateFlow(UiState())
+    val uiState: StateFlow<UiState> = _uiState.stateIn(
+        viewModelScope,
+        androidx.lifecycle.SharingStarted.WhileSubscribed(5000),
+        UiState()
+    )
+
+    init {
+        loadBookmarks()
+    }
+
+    fun loadBookmarks() {
+        _uiState.update { it.copy(isLoading = true, error = null) }
+        viewModelScope.launch {
+            val result = getBookmarks()
+            when (result) {
+                is Result.Success -> {
+                    _uiState.update {
+                        it.copy(bookmarks = result.data, isLoading = false, error = null)
+                    }
+                }
+                is Result.Error -> {
+                    _uiState.update {
+                        it.copy(isLoading = false, error = result.exception.message ?: "Failed to load bookmarks")
+                    }
+                }
+            }
+        }
     }
 }

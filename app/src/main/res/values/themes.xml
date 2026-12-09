@@ -1,8 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Kynetra" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">#24449A</item>
+        <item name="colorPrimaryVariant">#24449A</item>
         <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#24449A</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
         <item name="android:windowBackground">#F0F2F5</item>
+        <item name="android:colorBackground">#F0F2F5</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#192332</item>
+        <item name="colorOnSurfaceVariant">#53647C</item>
+        <item name="colorDivider">#D6DDE7</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="statusBarColor">@android:color/transparent</item>
@@ -13,5 +22,14 @@
         <item name="windowSplashScreenBackground">#24449A</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_k</item>
         <item name="postSplashScreenTheme">@style/Theme.Kynetra</item>
+    </style>
+
+    <style name="Theme.Kynetra.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+    <style name="Theme.Kynetra.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
+
+    <style name="Widget.Kynetra.Button.TextButton" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 </resources>

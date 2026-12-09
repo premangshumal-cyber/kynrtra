@@ -49,4 +49,56 @@ object NoticeMapper {
     fun toDomainDetail(response: NoticeResponse): Notice? {
         return response.item?.let { toDomain(it) }
     }
+
+    fun toEntity(notice: Notice): `in`.kynetra.app.data.local.database.entity.NoticeEntity {
+        return `in`.kynetra.app.data.local.database.entity.NoticeEntity(
+            id = notice.id,
+            title = notice.title,
+            kind = notice.kind,
+            status = notice.status,
+            region = notice.region,
+            closes = notice.closes,
+            description = notice.description,
+            institution = notice.institution,
+            subject = notice.subject,
+            qualification = notice.qualification,
+            opens = notice.opens,
+            reference = notice.reference,
+            verified = notice.verified,
+            officialUrl = notice.officialUrl,
+            pdfUrl = notice.pdfUrl,
+            applicationUrl = notice.applicationUrl,
+            amendmentUrl = notice.amendmentUrl,
+            path = notice.path,
+            updatedAt = notice.updatedAt,
+            isUrgent = notice.isUrgent,
+            daysLeft = notice.daysLeft
+        )
+    }
+
+    fun toDomain(entity: `in`.kynetra.app.data.local.database.entity.NoticeEntity): Notice {
+        return Notice(
+            id = entity.id,
+            title = entity.title,
+            kind = entity.kind,
+            status = entity.status,
+            region = entity.region,
+            closes = entity.closes,
+            description = entity.description,
+            institution = entity.institution,
+            subject = entity.subject,
+            qualification = entity.qualification,
+            opens = entity.opens,
+            reference = entity.reference,
+            verified = entity.verified,
+            officialUrl = entity.officialUrl,
+            pdfUrl = entity.pdfUrl,
+            applicationUrl = entity.applicationUrl,
+            amendmentUrl = entity.amendmentUrl,
+            path = entity.path,
+            updatedAt = entity.updatedAt,
+            isUrgent = entity.isUrgent,
+            daysLeft = entity.daysLeft
+        )
+    }
 }

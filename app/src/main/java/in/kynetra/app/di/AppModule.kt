@@ -1,7 +1,6 @@
 package `in`.kynetra.app.di
 
 import android.content.Context
-import androidx.room.Room
 import `in`.kynetra.app.data.local.database.AppDatabase
 import `in`.kynetra.app.data.local.prefs.SecurePrefs
 import `in`.kynetra.app.data.remote.api.KynetraApi
@@ -65,37 +64,25 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun provideGetNotices(
-        repo: NoticeRepositoryImpl
-    ): GetNotices = repo
+    fun provideGetNotices(repo: NoticeRepositoryImpl): GetNotices = repo
 
     @Singleton
     @Provides
-    fun provideGetNoticeDetail(
-        repo: NoticeRepositoryImpl
-    ): GetNoticeDetail = repo
+    fun provideGetNoticeDetail(repo: NoticeRepositoryImpl): GetNoticeDetail = repo
 
     @Singleton
     @Provides
-    fun provideSearchNotices(
-        repo: NoticeRepositoryImpl
-    ): SearchNotices = repo
+    fun provideSearchNotices(repo: NoticeRepositoryImpl): SearchNotices = repo
 
     @Singleton
     @Provides
-    fun provideToggleBookmark(
-        repo: BookmarkRepositoryImpl
-    ): ToggleBookmark = repo
+    fun provideToggleBookmark(repo: BookmarkRepositoryImpl): ToggleBookmark = repo
 
     @Singleton
     @Provides
-    fun provideGetBookmarks(
-        repo: BookmarkRepositoryImpl
-    ): GetBookmarks = repo
+    fun provideGetBookmarks(repo: BookmarkRepositoryImpl): GetBookmarks = repo
 
     @Singleton
     @Provides
-    fun provideCheckForUpdates(
-        repo: UpdateRepositoryImpl
-    ): CheckForUpdates = repo
+    fun provideCheckForUpdates(repo: UpdateRepositoryImpl): CheckForUpdates = repo
 }

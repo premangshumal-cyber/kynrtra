@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface NoticeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(notices: List<NoticeEntity>)
+    suspend fun insertAll(notices: List<NoticeEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(notice: NoticeEntity)
@@ -24,6 +24,9 @@ interface NoticeDao {
 
     @Query("SELECT * FROM notices WHERE title LIKE :query OR institution LIKE :query ORDER BY cachedAt DESC LIMIT 50")
     suspend fun search(query: String): List<NoticeEntity>
+
+    @Query("SELECT * FROM notices ORDER BY cachedAt DESC LIMIT :limit")
+    suspend fun getRecent(limit: Int): List<NoticeEntity>
 
     @Query("DELETE FROM notices WHERE id = :id")
     suspend fun deleteById(id: String)

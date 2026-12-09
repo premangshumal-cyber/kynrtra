@@ -2,9 +2,6 @@ package `in`.kynetra.app.domain.model
 
 import java.time.LocalDate
 
-/**
- * Domain model for a public notice.
- */
 data class Notice(
     val id: String,
     val title: String,
@@ -52,9 +49,6 @@ data class Notice(
     }
 }
 
-/**
- * Domain model for a saved bookmark.
- */
 data class Bookmark(
     val id: String,
     val title: String,
@@ -67,9 +61,6 @@ data class Bookmark(
     val savedAt: Long
 )
 
-/**
- * Domain model for app update information.
- */
 data class UpdateInfo(
     val latestVersionCode: Int,
     val latestVersionName: String,
@@ -80,9 +71,6 @@ data class UpdateInfo(
     val forceUpdate: Boolean
 )
 
-/**
- * Result type for use cases.
- */
 sealed class Result<out T> {
     data class Success<out T>(val data: T) : Result<T>()
     data class Error(val exception: Throwable) : Result<Nothing>()
